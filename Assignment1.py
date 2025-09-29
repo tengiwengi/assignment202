@@ -25,7 +25,7 @@ class GlobeRect:
             raise ValueError("Lower Latitude cannot be higher then the Upper Latitiude")
 
 @dataclass(frozen=True)
-class Region():
+class Region(GlobeRect):
         rect : int
         name: str 
         terrain: str
@@ -101,7 +101,7 @@ def area(rect : GlobeRect) -> float
     west = math.radians(rect.west_long)
     east = math.radians(rect.east_long)
     width  = (west - east) * (2 * math.pi)
-    result = width * (math.pi * 2)
+    result = (radius_earth ** 2) width * (math.pi * 2)
     
 
 def display():
